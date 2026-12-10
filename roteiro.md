@@ -155,7 +155,7 @@ export const useBlackCloverStore = defineStore('blackClover', () => {
   }
 
   // 3. Alterna favorito e persiste no LocalStorage
-  function alternarFavorito(id: number) {
+  function Favoritar(id: number) {
     if (favoritos.value.includes(id)) {
       favoritos.value = favoritos.value.filter((favId) => favId !== id)
     } else {
@@ -169,7 +169,7 @@ export const useBlackCloverStore = defineStore('blackClover', () => {
     favoritos,
     carregarPersonagens,
     adicionarPersonagem,
-    alternarFavorito
+    Favoritar
   }
 })
 ```
@@ -515,7 +515,7 @@ function salvarNovo() {
           :subtitulo="item.subtitulo"
           :imagem="item.imagem"
         />
-        <button @click="store.alternarFavorito(item.id)" class="btn-fav">
+        <button @click="store.Favoritar(item.id)" class="btn-fav">
           {{ store.favoritos.includes(item.id) ? '★ Favorito' : '☆ Favoritar' }}
         </button>
       </div>
