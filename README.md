@@ -57,7 +57,7 @@ Certifique-se de ter o **[Node.js](https://nodejs.org/)** (versão 18 ou superio
 
 1. **Clone o repositório:**
    ```bash
-   git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
+   git clone https://github.com/imbreustedt/bachmagic.git
    ```
 
 2. **Acesse a pasta do projeto:**
@@ -90,6 +90,6 @@ Certifique-se de ter o **[Node.js](https://nodejs.org/)** (versão 18 ou superio
 
 ---
 
-## 📄 Licença
+## 👤 Autor
 
-Este projeto foi desenvolvido para fins educacionais e de portfólio, sem fins lucrativos. Todos os direitos sobre a obra *Black Clover* pertencem a **Yūki Tabata**, **Shueisha** e **Studio Pierrot**.
+Desenvolvido por **[imbreustedt](https://github.com/imbreustedt)** e **[VitalCode7](https://github.com/VitalCode7)** durante o curso de INFOWEB/2026.
