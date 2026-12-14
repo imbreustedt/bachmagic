@@ -1,8 +1,16 @@
+<script setup>
+import { storeToRefs } from 'pinia'
+import { useHierarquiaStore } from '@/stores/hierarquia'
+import TituloPagina from '@/components/TituloPagina.vue'
+import CardPadrao from '@/components/CardPadrao.vue'
+
+const hierarquiaStore = useHierarquiaStore()
+const { reinos } = storeToRefs(hierarquiaStore)
+</script>
+
 <template>
   <main>
-    <section class="titulo-hierarquia">
-      <h1>Hierarquia</h1>
-    </section>
+    <TituloPagina>Hierarquia</TituloPagina>
 
     <section
       v-for="reino in reinos"
@@ -18,56 +26,25 @@
         <span class="emblema" aria-hidden="true">{{ reino.emblema }}</span>
       </header>
 
-      <div
-        v-for="grupo in reino.grupos"
-        :key="grupo.titulo"
-        class="grupo-hierarquico"
-      >
+      <div v-for="grupo in reino.grupos" :key="grupo.titulo" class="grupo-hierarquico">
         <h3>{{ grupo.titulo }}</h3>
 
-        <div class="grade-personagens">
-          <article
+        <div class="grade-cards grade-hierarquia">
+          <CardPadrao
             v-for="personagem in grupo.personagens"
             :key="personagem.nome"
-            class="card-personagem"
-          >
-            <div class="imagem-personagem">
-              <img
-                :src="`/personagens/${reino.nome}/${personagem.imagem}`"
-                :alt="personagem.nome"
-              />
-            </div>
-            <div class="informacoes-personagem">
-              <span class="cargo">{{ personagem.cargo }}</span>
-              <h4>{{ personagem.nome }}</h4>
-            </div>
-          </article>
+            :titulo="personagem.nome"
+            :rotulo="personagem.cargo"
+            :imagem="`/imgs/personagens/${reino.nome}/${personagem.imagem}`"
+            :cor="reino.cor"
+          />
         </div>
       </div>
     </section>
   </main>
 </template>
-<script setup lang="ts">
-import { storeToRefs } from 'pinia'
-import { useHierarquiaStore } from '@/stores/hierarquia'
-
-const hierarquiaStore = useHierarquiaStore()
-const { reinos } = storeToRefs(hierarquiaStore)
-</script>
 
 <style scoped>
-
-h1 {
-  width: fit-content;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
-  background-color: #ffffff;
-  margin-top: 2rem;
-  border-radius: 2rem;
-  font-family: 'UnifrakturMaguntia', serif;
-}
-
 .reino {
   max-width: 1180px;
   margin: 30px auto;
@@ -84,11 +61,7 @@ h1 {
   align-items: center;
   justify-content: space-between;
   padding: 22px 28px;
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--cor-reino) 14%, #fff),
-    #fff
-  );
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cor-reino) 14%, #fff), #fff);
 }
 
 .tipo-reino {
@@ -129,62 +102,10 @@ h1 {
   text-transform: uppercase;
 }
 
-.grade-personagens {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 190px));
-  justify-content: center;
-  gap: 16px;
-}
-
-.card-personagem {
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid #e4e4e4;
-  border-radius: 14px;
-  background: #fafafa;
-  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.05);
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
-
-.card-personagem:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.1);
-}
-
-.imagem-personagem {
-  height: 210px;
-  background: #ececec;
-}
-
-.imagem-personagem img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: top center;
-}
-
-.informacoes-personagem {
-  min-height: 78px;
-  padding: 12px 14px 14px;
-  border-top: 3px solid var(--cor-reino);
-}
-
-.cargo {
-  display: block;
-  min-height: 28px;
-  margin-bottom: 4px;
-  color: var(--cor-reino);
-  font-size: 0.72rem;
-  font-weight: 700;
-  line-height: 1.25;
-  text-transform: uppercase;
-}
-
-.informacoes-personagem h4 {
-  color: #222;
-  font-size: 0.95rem;
-  line-height: 1.2;
+.grade-hierarquia {
+  --min-card: 140px;
+  --max-card: 190px;
+  --altura-imagem: 210px;
 }
 
 @media (max-width: 720px) {
@@ -194,14 +115,14 @@ h1 {
     padding-right: 18px;
   }
 
-  .imagem-personagem {
-    height: 180px;
+  .grade-hierarquia {
+    --altura-imagem: 180px;
   }
 }
 
 @media (max-width: 420px) {
-  .imagem-personagem {
-    height: 260px;
+  .grade-hierarquia {
+    --altura-imagem: 260px;
   }
 }
 </style>

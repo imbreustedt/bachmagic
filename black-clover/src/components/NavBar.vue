@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup>
 import { RouterLink } from 'vue-router'
 </script>
 
@@ -48,4 +48,4 @@ nav a.router-link-active {
   color: #000000;
   font-weight: 600;
 }
-</style>
+</style>

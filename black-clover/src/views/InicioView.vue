@@ -1,15 +1,15 @@
 <template>
   <main>
-    <h1 class="inicio">Início da História</h1>
+    <TituloPagina>Início da História</TituloPagina>
     <section class="bloco-conteudo">
-      <h2 class="titulo-principal">Sinopse</h2>
+      <h2 class="titulo-bloco">Sinopse</h2>
       <p class="texto-corrido">
         Black Clover acompanha a jornada de Asta e Yuno, dois órfãos criados juntos na vila de Hage que competem para se tornar o Rei Mago, o líder máximo dos Cavaleiros Mágicos do Reino Clover. Em um mundo onde a magia define o status social e o valor de cada pessoa, Asta nasce sem nenhuma mana, enquanto Yuno é um prodígio da magia. Venha descobrir conosco um pouco da história que iremos apresentar.
       </p>
     </section>
 
     <section class="bloco-conteudo">
-      <h2 class="titulo-principal">Parte da História</h2>
+      <h2 class="titulo-bloco">Parte da História</h2>
       
       <div class="topico">
         <h3>O início e os grimórios:</h3>
@@ -36,28 +36,17 @@
     </section>
 
     <section class="bloco-conteudo mapa-container">
-      <h2 class="titulo-principal">Mapa do reino</h2>
-      <img src="@/assets/mapa-reino.png" alt="Mapa do Reino de Black Clover" class="mapa-img" />
+      <h2 class="titulo-bloco">Mapa do reino</h2>
+      <img src="/imgs/site/mapa-reino.png" alt="Mapa do Reino de Black Clover" class="mapa-img" />
     </section>
   </main>
 </template>
 
+<script setup>
+import TituloPagina from '@/components/TituloPagina.vue'
+</script>
+
 <style scoped>
-h1{
-  width: fit-content;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
-  background-color: #ffffff;
-  margin-top: 2rem;
-  border-radius: 2rem;
-  font-family: 'UnifrakturMaguntia', serif;
-}
-.texto-corrido {
-  line-height: 1.6;
-  font-size: 0.95rem;
-  color: #444;
-}
 .topico {
   margin-bottom: 20px;
 }
@@ -81,9 +70,4 @@ h1{
   border-radius: 16px;
   margin-top: 10px;
 }
-.bloco-conteudo h2{
-  margin-bottom: 10px;
-  text-align: center;
-  font-family: 'UnifrakturMaguntia', serif;
-}
-</style>
+</style>
