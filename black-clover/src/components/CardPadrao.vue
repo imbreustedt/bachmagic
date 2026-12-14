@@ -1,6 +1,4 @@
 <script setup>
-// Card reutilizado em Hierarquia, Personagens, Grimórios e Magias.
-// A altura da imagem pode ser ajustada pela página com --altura-imagem (ex.: 'auto' ou '210px').
 defineProps({
   titulo: { type: String, required: true },
   rotulo: { type: String, default: '' },
