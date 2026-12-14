@@ -1,46 +1,95 @@
-# black-clover
+# ♣️ Black Clover — Enciclopédia & Guia do Universo
 
-This template should help get you started developing with Vue 3 in Vite.
+Uma aplicação web interativa desenvolvida em **Vue 3** e **TypeScript** dedicada ao universo do anime e mangá *Black Clover*. O projeto apresenta a história, o mapa dos reinos, a hierarquia política e militar de cada nação, personagens principais, tipos de grimórios e magias.
 
-## Recommended IDE Setup
+---
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
+## 📸 Visão Geral do Projeto
 
-## Type Support for `.vue` Imports in TS
+O sistema conta com navegação entre diferentes seções temáticas:
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin) to make the TypeScript language service aware of `.vue` types.
+* **Início:** Sinopse da obra, resumo dos principais arcos iniciais (cerimônia dos grimórios, Cavaleiros Mágicos e Touros Negros), mapa completo do mundo de *Black Clover* e plataformas onde assistir.
+* **Hierarquia:** Organização política e militar detalhada por reino (**Clover**, **Diamond**, **Heart** e **Spade**), exibindo lideranças máximas, capitães, generais e guardiões espirituais.
+* **Personagens:** Catálogo visual dos personagens da obra.
+* **Grimórios:** Guia ilustrado dos diferentes tipos de grimórios (3, 4 e 5 folhas, além dos grimórios dos reinos Diamond, Heart e Spade) e seus significados.
+* **Magias:** Exploração dos atributos e sistemas mágicos do universo.
 
-If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has also implemented a [Take Over Mode](https://github.com/johnsoncodehk/volar/discussions/471#discussioncomment-1361669) that is more performant. You can enable it by the following steps:
+---
 
-1. Disable the built-in TypeScript Extension
-    1) Run `Extensions: Show Built-in Extensions` from VSCode's command palette
-    2) Find `TypeScript and JavaScript Language Features`, right click and select `Disable (Workspace)`
-2. Reload the VSCode window by running `Developer: Reload Window` from the command palette.
+## 🛠️ Tecnologias Utilizadas
 
-## Customize configuration
+* **[Vue 3](https://vuejs.org/)** (Composition API com `<script setup>`)
+* **[TypeScript](https://www.typescriptlang.org/)**
+* **[Vite](https://vitejs.dev/)** (Build tool e servidor de desenvolvimento)
+* **[Vue Router](https://router.vuejs.org/)** (Gerenciamento de rotas e navegação)
+* **[Pinia](https://pinia.vuejs.org/)** (Gerenciamento de estado)
+* **CSS3** (Estilização responsiva e componentizada)
 
-See [Vite Configuration Reference](https://vitejs.dev/config/).
+---
 
-## Project Setup
+## 📂 Estrutura de Pastas
 
-```sh
-npm install
+```text
+black-clover/
+├── public/                 # Arquivos públicos e imagens estáticas
+├── src/
+│   ├── assets/             # Estilos globais (main.css) e imagens de layout
+│   ├── components/         # Componentes reutilizáveis (NavBar, CardPadrao, RodapePadrao)
+│   ├── router/             # Configuração das rotas da aplicação (index.ts)
+│   ├── stores/             # Gerenciamento de estado com Pinia
+│   ├── views/              # Páginas principais (Início, Hierarquia, Personagens, Grimórios, Magias)
+│   ├── App.vue             # Componente raiz
+│   └── main.ts             # Ponto de entrada da aplicação
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
 ```
 
-### Compile and Hot-Reload for Development
+---
 
-```sh
-npm run dev
-```
+## 🚀 Como Executar o Projeto Localmente
 
-### Type-Check, Compile and Minify for Production
+### Pré-requisitos
+Certifique-se de ter o **[Node.js](https://nodejs.org/)** (versão 18 ou superior) instalado em sua máquina.
 
-```sh
-npm run build
-```
+### Passo a passo
 
-### Lint with [ESLint](https://eslint.org/)
+1. **Clone o repositório:**
+   ```bash
+   git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
+   ```
 
-```sh
-npm run lint
-```
+2. **Acesse a pasta do projeto:**
+   ```bash
+   cd black-clover
+   ```
+
+3. **Instale as dependências:**
+   ```bash
+   npm install
+   ```
+
+4. **Inicie o servidor de desenvolvimento:**
+   ```bash
+   npm run dev
+   ```
+
+5. Abra o navegador no endereço indicado no terminal (geralmente `http://localhost:5173`).
+
+---
+
+## 📦 Scripts Disponíveis
+
+| Comando | Descrição |
+| :--- | :--- |
+| `npm run dev` | Inicia o servidor local em modo de desenvolvimento |
+| `npm run build` | Compila e gera os arquivos otimizados para produção na pasta `dist/` |
+| `npm run preview` | Visualiza localmente a versão de produção gerada |
+| `npm run type-check` | Verifica a tipagem TypeScript em todo o projeto |
+
+---
+
+## 📄 Licença
+
+Este projeto foi desenvolvido para fins educacionais e de portfólio, sem fins lucrativos. Todos os direitos sobre a obra *Black Clover* pertencem a **Yūki Tabata**, **Shueisha** e **Studio Pierrot**.
