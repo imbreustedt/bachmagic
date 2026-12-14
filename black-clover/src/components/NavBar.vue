@@ -44,8 +44,8 @@ nav a:hover {
   background-color: #f5f5f5;
 }
 nav a.router-link-active {
-  background-color: #f8d7da;
-  color: #c82333;
+  background-color: #8888882d;
+  color: #000000;
   font-weight: 600;
 }
 </style>
