@@ -1,52 +1,50 @@
 <template>
   <footer class="rodape">
-    <div class="rodape-conteudo">
-      <h2>Disponível em</h2>
-      <nav class="links" aria-label="Links externos">
-        <a href="https://pt.wikipedia.org/wiki/Black_Clover" target="_blank" rel="noreferrer">Wikipedia</a>
-        <a href="https://www.crunchyroll.com" target="_blank" rel="noreferrer">Crunchyroll</a>
-        <a href="https://www.netflix.com" target="_blank" rel="noreferrer">Netflix</a>
-        <a href="https://www.max.com" target="_blank" rel="noreferrer">Max</a>
-        <a href="https://blackclover.fandom.com" target="_blank" rel="noreferrer">Fandom</a>
-      </nav>
+    <div class="bloco-conteudo">
+      <h2 class="titulo-principal">Disponível em</h2>
+      <div class="links">
+        <p><a href="https://pt.wikipedia.org/wiki/Black_Clover">Link Wikipedia para informações</a></p>
+        <p><a href="https://www.crunchyroll.com">Crunchyroll</a></p>
+        <p><a href="https://www.netflix.com">Netflix</a></p>
+        <p><a href="https://www.max.com">HBO max</a></p>
+        <p><a href="https://blackclover.fandom.com">Fandom de Black Clover</a></p>       
+      </div>
     </div>
   </footer>
 </template>
 
 <style scoped>
 .rodape {
+  background-color: #ffffff;
+  padding: 20px 0;
   margin-top: 40px;
-  padding: 28px 8%;
-  border-top: 4px solid #e8e8e8;
-  background: #fff;
+  border-top: 4px solid #eaeaea;
 }
-
-.rodape-conteudo {
-  max-width: 1000px;
-  margin: 0 auto;
+.bloco-conteudo{
+  background-color: #f2f2f2;
 }
-
-h2 {
-  margin-bottom: 14px;
-  color: #777;
-  font-family: 'UnifrakturMaguntia', 'Cinzel', serif;
-  font-size: 1.8rem;
+.titulo-principal{
+  text-align: left; 
+  font-size: 2rem;
+  margin-bottom: 1rem;
 }
-
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 22px;
-}
-
-.links a {
-  color: #444;
+  gap: 24px;
   font-size: 0.85rem;
-  text-decoration: none;
+  color: #555;
 }
-
+.links a {
+  text-decoration: none;
+  color: #333;
+  padding: 10px;
+}
 .links a:hover {
-  color: #c82333;
-  text-decoration: underline;
+  background-color: #e5e5e5;
+  border-radius: 20px;
+}
+h2{
+  font-family: 'UnifrakturMaguntia', serif;
 }
 </style>
